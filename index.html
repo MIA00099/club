@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>BAUHAUS KIGALI | Premier Disco Club & Late-Night Kitchen</title>
+    <meta name="title" content="BAUHAUS KIGALI | Premier Disco Club & Late-Night Kitchen">
+    <meta name="description" content="Kigali's premier nightlife destination on KN 2 Ave. Experience an electrifying disco club, VIP bottle service, and a late-night kitchen offering dine-in, takeaway, and delivery.">
+    <meta name="keywords" content="Bauhaus Kigali, Disco Club Rwanda, Nightlife Kigali, VIP Bottle Service, Late-Night Kitchen, KN 2 Ave Bar, Afrobeat Kigali">
+    
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://bauhauskigali.com/">
+    <meta property="og:title" content="BAUHAUS | Premier Disco Club & Late-Night Kitchen">
+    <meta property="og:description" content="An electrifying nightlife experience with pulsating music, exquisite drinks, and a lively atmosphere from 08:00 to 02:00 in Kigali.">
+    <meta property="og:image" content="3.jfif">
+
+    <link rel="preload" as="image" href="3.jfif">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800;900&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#0a0a0c', 
+                            gray: '#1c1c21', 
+                            neon: '#39ff14', 
+                            amber: '#facc15',
+                        }
+                    },
+                    backgroundImage: {
+                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0a0a0c;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* Glassmorphism Utilities */
+        .glass {
+            background: rgba(28, 28, 33, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .glass-card {
+            background: linear-gradient(145deg, rgba(28, 28, 33, 0.6) 0%, rgba(10, 10, 12, 0.8) 100%);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(57, 255, 20, 0.3);
+            box-shadow: 0 10px 30px -10px rgba(57, 255, 20, 0.15);
+        }
+
+        .glass-border {
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.5);
+        }
+
+        /* Form Inputs */
+        .glass-input {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            transition: all 0.3s ease;
+        }
+        .glass-input:focus {
+            outline: none;
+            border-color: #39ff14;
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 0 15px rgba(57, 255, 20, 0.2);
+        }
+
+        /* Neon Glow Effects */
+        .neon-text {
+            text-shadow: 0 0 10px rgba(57, 255, 20, 0.7);
+        }
+
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0a0a0c; }
+        ::-webkit-scrollbar-thumb { background: #1c1c21; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #facc15; }
+
+        /* Custom Animations */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-up {
+            animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .page-enter {
+            animation: fadeIn 0.4s ease forwards;
+        }
+
+        /* Staggered Gallery Animation */
+        @keyframes scaleUpFade {
+            from { opacity: 0; transform: scale(0.95) translateY(20px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .gallery-item {
+            opacity: 0;
+            animation: scaleUpFade 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Stagger Delays */
+        .delay-100 { animation-delay: 100ms; }
+        .delay-200 { animation-delay: 200ms; }
+        .delay-1 { animation-delay: 100ms; }
+        .delay-2 { animation-delay: 150ms; }
+        .delay-3 { animation-delay: 200ms; }
+        .delay-4 { animation-delay: 250ms; }
+        .delay-5 { animation-delay: 300ms; }
+        .delay-6 { animation-delay: 350ms; }
+        .delay-7 { animation-delay: 400ms; }
+        .delay-8 { animation-delay: 450ms; }
+        .delay-9 { animation-delay: 500ms; }
+        
+        /* View Toggling */
+        .page-view { display: none; }
+        .page-view.active { display: block; }
+
+        /* Image Overlays */
+        .img-overlay::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, #0a0a0c 0%, transparent 50%);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-neon selection:text-black flex flex-col min-h-screen">
+
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-4 glass" aria-label="Main Navigation">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 flex justify-between items-center relative z-20">
+            <button data-page="home" class="nav-trigger text-2xl font-display font-bold tracking-widest flex items-center gap-1 group cursor-pointer hover:opacity-80 transition-opacity" aria-label="Go to Home">
+                BAU<i class="fa-solid fa-bolt text-brand-amber text-xl group-hover:text-brand-neon transition-colors duration-300"></i>AUS
+            </button>
+
+            <div class="hidden md:flex items-center gap-8 font-medium text-sm tracking-wide text-gray-300">
+                <button data-page="home" class="nav-trigger hover:text-brand-neon transition-colors">Home</button>
+                <button data-page="gallery" class="nav-trigger hover:text-brand-neon transition-colors">Gallery</button>
+                <button data-page="contact" class="nav-trigger hover:text-brand-neon transition-colors">VIP & Ordering</button>
+            </div>
+
+            <div class="hidden md:block">
+                <button data-page="contact" class="nav-trigger px-6 py-2.5 bg-brand-neon text-black font-bold rounded-full hover:bg-brand-amber transition-colors duration-300 shadow-[0_0_15px_rgba(57,255,20,0.4)] hover:shadow-[0_0_20px_rgba(250,204,21,0.6)]">
+                    Book VIP / Order Delivery
+                </button>
+            </div>
+
+            <button id="mobile-menu-btn" class="md:hidden text-2xl text-white focus:outline-none" aria-label="Toggle mobile menu" aria-expanded="false" aria-controls="mobile-menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+        <div id="mobile-menu" class="absolute top-0 left-0 w-full h-screen bg-brand-dark/90 backdrop-blur-3xl hidden flex-col items-center justify-center gap-10 z-10 md:hidden" aria-hidden="true">
+            <button data-page="home" class="nav-trigger text-3xl font-display font-bold hover:text-brand-neon transition-colors">Home</button>
+            <button data-page="gallery" class="nav-trigger text-3xl font-display font-bold hover:text-brand-neon transition-colors">Gallery</button>
+            <button data-page="contact" class="nav-trigger text-3xl font-display font-bold hover:text-brand-neon transition-colors">VIP & Ordering</button>
+            <button data-page="contact" class="nav-trigger px-10 py-4 mt-4 bg-brand-neon text-black font-bold text-lg rounded-full shadow-[0_0_15px_rgba(57,255,20,0.4)]">Book VIP / Order Delivery</button>
+        </div>
+    </nav>
+
+    <main id="main-content" class="flex-grow">
+
+        <div id="page-home" class="page-view active page-enter">
+            
+            <header class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+                <div class="absolute inset-0 z-0">
+                    <img src="3.jfif" alt="High Energy Club Atmosphere" class="w-full h-full object-cover opacity-40">
+                    <div class="absolute inset-0 bg-gradient-to-b from-brand-dark/60 via-brand-dark/80 to-brand-dark"></div>
+                </div>
+
+                <div class="relative z-10 text-center px-6 max-w-4xl mx-auto flex flex-col items-center opacity-0 animate-fade-up">
+                    <span class="text-brand-amber font-display tracking-[0.2em] text-sm md:text-base uppercase mb-4">KN 2 Ave • Kigali</span>
+                    <h1 class="text-5xl md:text-7xl lg:text-8xl font-display font-black leading-tight mb-6 uppercase">
+                        Own The <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-neon to-brand-amber neon-text">Night.</span>
+                    </h1>
+                    <p class="text-gray-300 text-lg md:text-xl mb-10 max-w-2xl font-light leading-relaxed">
+                        Kigali's premier disco club and cultural hub. Experience dazzling lights, Afrobeat rhythms, and our late-night kitchen from 08:00 to 02:00.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
+                        <button data-page="contact" class="nav-trigger px-8 py-4 bg-white text-black font-bold rounded-full hover:bg-gray-200 transition-all text-center flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-location-dot"></i> Get Directions
+                        </button>
+                        <a href="#menu-preview" class="px-8 py-4 border border-brand-neon text-brand-neon font-bold rounded-full hover:bg-brand-neon hover:text-black transition-all text-center glass">
+                            View Services
+                        </a>
+                    </div>
+                </div>
+
+                <a href="#vibe-section" class="absolute bottom-10 left-1/2 -translate-x-1/2 text-gray-400 hover:text-white transition-colors animate-bounce" aria-label="Scroll down">
+                    <i class="fa-solid fa-chevron-down text-2xl"></i>
+                </a>
+            </header>
+
+            <section id="vibe-section" class="py-16 px-6 lg:px-8 relative">
+                <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div class="order-2 lg:order-1 relative opacity-0" id="vibe-img">
+                        <div class="absolute -inset-4 border border-brand-neon/30 rounded-2xl transform rotate-3"></div>
+                        <img src="12.jfif" alt="Crowd at Bauhaus" loading="lazy" decoding="async" class="relative rounded-2xl w-full object-cover aspect-[4/5] shadow-2xl img-overlay">
+                        <div class="absolute bottom-8 -right-8 glass p-4 rounded-xl flex items-center gap-4 hidden md:flex">
+                            <div class="w-12 h-12 rounded-full bg-brand-neon flex items-center justify-center text-black">
+                                <i class="fa-solid fa-music text-xl"></i>
+                            </div>
+                            <div>
+                                <p class="font-bold">Top Local & Int'l DJs</p>
+                                <p class="text-sm text-gray-400">Afrobeat & House Music</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="order-1 lg:order-2 opacity-0" id="vibe-text">
+                        <h2 class="text-brand-neon font-display tracking-widest uppercase text-sm mb-2">The Atmosphere</h2>
+                        <h3 class="text-4xl md:text-5xl font-display font-bold mb-6">An Electrifying <br>Experience.</h3>
+                        <p class="text-gray-400 mb-6 leading-relaxed">
+                            "An electrifying nightlife experience with pulsating music, exquisite drinks, and a lively atmosphere that attracts both locals and tourists alike."
+                        </p>
+                        <p class="text-gray-400 mb-8 leading-relaxed">
+                            Serving as a dynamic cultural hub, our venue seamlessly blends contemporary design with vibrant energy. Transitioning from a relaxed daytime lounge into a full-scale nightclub, Bauhaus boasts dazzling lighting and a state-of-the-art sound system. Whether you're a seasoned dancer or just looking to enjoy the vibe, we cater to all.
+                        </p>
+                        
+                        <div class="grid grid-cols-2 gap-6 border-t border-white/10 pt-8">
+                            <div>
+                                <h4 class="text-2xl font-display font-bold text-brand-amber mb-1">02:00 AM</h4>
+                                <p class="text-sm text-gray-500 uppercase tracking-wide">Weekend Closing</p>
+                            </div>
+                            <div>
+                                <h4 class="text-2xl font-display font-bold text-brand-amber mb-1">4.4<i class="fa-solid fa-star text-lg ml-1"></i></h4>
+                                <p class="text-sm text-gray-500 uppercase tracking-wide">19 Verified Reviews</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="menu-preview" class="py-16 bg-brand-gray relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-96 h-96 bg-brand-neon/10 rounded-full blur-[100px]"></div>
+
+                <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+                    <div class="text-center mb-12">
+                        <h2 class="text-brand-amber font-display tracking-widest uppercase text-sm mb-2">Full Nightlife Offerings</h2>
+                        <h3 class="text-4xl md:text-5xl font-display font-bold">VIP, Dining & <br>Premium Services</h3>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div class="glass-card rounded-2xl overflow-hidden group">
+                            <div class="h-56 overflow-hidden relative">
+                                <img src="14.jfif" alt="VIP Event Area" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                                <div class="absolute top-4 right-4 bg-black/60 backdrop-blur-md px-3 py-1 rounded-full text-sm font-bold text-brand-amber">Exclusive</div>
+                            </div>
+                            <div class="p-6">
+                                <div class="flex justify-between items-start mb-2">
+                                    <h4 class="text-xl font-bold font-display">VIP & Event Booking</h4>
+                                </div>
+                                <p class="text-gray-400 text-sm mb-4 line-clamp-3">Secure your space before the doors open. Pre-book VIP sections, arrange premium bottle service, and buy tickets directly for our exclusive themed nights.</p>
+                            </div>
+                        </div>
+
+                        <div class="glass-card rounded-2xl overflow-hidden group">
+                            <div class="h-56 overflow-hidden relative">
+                                <img src="4.jfif" alt="Late Night Kitchen Access" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                                <div class="absolute top-4 right-4 bg-black/60 backdrop-blur-md px-3 py-1 rounded-full text-sm font-bold text-brand-neon">Direct Order</div>
+                            </div>
+                            <div class="p-6">
+                                <div class="flex justify-between items-start mb-2">
+                                    <h4 class="text-xl font-bold font-display">Late-Night Kitchen Hub</h4>
+                                </div>
+                                <p class="text-gray-400 text-sm mb-4 line-clamp-3">Keep the energy going. Access our fully integrated e-commerce hub for Dine-in, Takeaway, and direct Delivery without relying on third-party apps.</p>
+                            </div>
+                        </div>
+
+                        <div class="glass-card rounded-2xl overflow-hidden group">
+                            <div class="h-56 overflow-hidden relative">
+                                <img src="15.jfif" alt="Expert Mixology & Bar" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                            </div>
+                            <div class="p-6">
+                                <div class="flex justify-between items-start mb-2">
+                                    <h4 class="text-xl font-bold font-display">Expert Mixology</h4>
+                                </div>
+                                <p class="text-gray-400 text-sm mb-4 line-clamp-3">From ice-cold local Rwandan beers to intricate, signature cocktails crafted by our expert mixologists. We fuel your entire nightlife experience.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="py-16 px-4 lg:px-8">
+                <div class="max-w-7xl mx-auto text-center">
+                    <h2 class="text-brand-neon font-display tracking-widest uppercase text-sm mb-2">A Sneak Peek</h2>
+                    <h3 class="text-4xl font-display font-bold mb-10">The Scene</h3>
+
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-2 md:gap-4 mb-10">
+                        <div class="relative group overflow-hidden rounded-xl aspect-square glass-border">
+                            <img src="7.jfif" alt="DJ playing live set" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="relative group overflow-hidden rounded-xl aspect-square glass-border">
+                            <img src="17.jfif" alt="Bauhaus Vibes" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="relative group overflow-hidden rounded-xl aspect-square glass-border">
+                            <img src="18.jfif" alt="VIP Guest" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="relative group overflow-hidden rounded-xl aspect-square glass-border">
+                            <img src="16.jfif" alt="Bauhaus Neon Sign" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                    </div>
+
+                    <button data-page="gallery" class="nav-trigger inline-block px-8 py-3 border border-white/20 rounded-full hover:bg-white hover:text-black transition-colors font-bold">
+                        View Full Gallery <i class="fa-solid fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+            </section>
+        </div>
+
+        <div id="page-gallery" class="page-view pt-32 pb-16 px-4 lg:px-8 min-h-screen">
+            <div class="max-w-7xl mx-auto">
+                <div class="flex flex-col md:flex-row justify-between items-end mb-10 px-2">
+                    <div>
+                        <h2 class="text-brand-neon font-display tracking-widest uppercase text-sm mb-2">All Moments</h2>
+                        <h3 class="text-4xl md:text-5xl font-display font-bold">Full Gallery</h3>
+                    </div>
+                    <a href="#" class="mt-4 md:mt-0 text-gray-400 hover:text-brand-neon transition-colors flex items-center gap-2">
+                        Follow us <i class="fa-brands fa-instagram text-xl"></i>
+                    </a>
+                </div>
+
+                <div class="grid grid-cols-2 md:grid-cols-4 auto-rows-[150px] md:auto-rows-[250px] gap-3 md:gap-5">
+                    
+                    <div class="gallery-item delay-1 col-span-2 row-span-2 relative group overflow-hidden rounded-2xl glass-border">
+                        <img src="11.jfif" alt="Packed Dance Floors" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/90 via-transparent to-transparent opacity-60 group-hover:opacity-80 transition-opacity"></div>
+                        <div class="absolute bottom-6 left-6 opacity-0 group-hover:opacity-100 transition-opacity duration-500 transform translate-y-4 group-hover:translate-y-0 text-white">
+                            <p class="font-display font-bold text-xl md:text-2xl">Main Room Energy</p>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item delay-2 col-span-1 row-span-1 relative group overflow-hidden rounded-2xl glass-border">
+                        <img src="5.jfif" alt="DJ Mixing" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    </div>
+
+                    <div class="gallery-item delay-3 col-span-1 row-span-1 relative group overflow-hidden rounded-2xl glass-border">
+                        <img src="13.jfif" alt="DJ mixing" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    </div>
+
+                    <div class="gallery-item delay-4 col-span-2 row-span-1 relative group overflow-hidden rounded-2xl glass-border">
+                        <img src="19.jfif" alt="Bauhaus Set" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    </div>
+
+                    <div class="gallery-item delay-5 col-span-1 row-span-2 relative group overflow-hidden rounded-2xl glass-border">
+                        <img src="8.jfif" alt="Party Vibes" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    </div>
+
+                    <div class="gallery-item delay-6 col-span-1 row-span-1 relative group overflow-hidden rounded-2xl glass-border">
+                        <img src="1.jfif" alt="Premium Drinks" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    </div>
+
+                    <div class="gallery-item delay-7 col-span-2 row-span-2 relative group overflow-hidden rounded-2xl glass-border">
+                        <img src="10.jfif" alt="Live Music" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-brand-neon/10 mix-blend-overlay opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                    </div>
+
+                    <div class="gallery-item delay-8 col-span-1 row-span-1 relative group overflow-hidden rounded-2xl glass-border">
+                        <img src="2.jfif" alt="VIP Lounge Area" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    </div>
+
+                    <div class="gallery-item delay-9 col-span-2 md:col-span-3 row-span-1 relative group overflow-hidden rounded-2xl glass-border">
+                        <img src="6.jfif" alt="Special Night Event" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <div id="page-contact" class="page-view pt-32 pb-16 bg-brand-dark relative min-h-screen">
+            <div class="max-w-7xl mx-auto px-6 lg:px-8">
+                
+                <div class="text-center mb-12">
+                    <h2 class="text-brand-amber font-display tracking-widest uppercase text-sm mb-2">Your Direct Portal</h2>
+                    <h3 class="text-4xl md:text-5xl font-display font-bold">Booking & Orders</h3>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 glass rounded-3xl overflow-hidden p-1 shadow-2xl">
+                    
+                    <div class="p-8 md:p-10 flex flex-col justify-center border-b lg:border-b-0 lg:border-r border-white/10">
+                        <h4 class="text-2xl font-display font-bold mb-6">VIP, Takeaway & Delivery</h4>
+                        <form action="#" method="POST" class="space-y-4" onsubmit="event.preventDefault(); alert('Request sent to Bauhaus! (Demo)');">
+                            <div>
+                                <label for="userName" class="block text-sm font-medium text-gray-400 mb-1">Your Name</label>
+                                <input type="text" id="userName" required class="w-full px-4 py-3 rounded-lg glass-input" placeholder="John Doe">
+                            </div>
+                            
+                            <div>
+                                <label for="serviceType" class="block text-sm font-medium text-gray-400 mb-1">Select Service</label>
+                                <select id="serviceType" class="w-full px-4 py-3 rounded-lg glass-input appearance-none">
+                                    <option value="vip_table">VIP Table Reservation</option>
+                                    <option value="bottle_service">Prepay Bottle Service</option>
+                                    <option value="themed_night">Themed Night Tickets</option>
+                                    <option value="food_delivery">Late-Night Food Delivery</option>
+                                    <option value="food_takeaway">Food Takeaway</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="userMessage" class="block text-sm font-medium text-gray-400 mb-1">Details (Time, Order, or Number of Guests)</label>
+                                <textarea id="userMessage" required rows="3" class="w-full px-4 py-3 rounded-lg glass-input resize-none" placeholder="Provide details here..."></textarea>
+                            </div>
+                            <button type="submit" class="w-full py-3.5 bg-brand-neon text-black font-bold rounded-lg hover:bg-brand-amber transition-colors shadow-[0_0_10px_rgba(57,255,20,0.3)] hover:shadow-[0_0_15px_rgba(250,204,21,0.5)] mt-2">
+                                Submit Request <i class="fa-solid fa-paper-plane ml-2"></i>
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="flex flex-col h-full">
+                        <div class="p-8 md:p-10 flex-grow">
+                            <h4 class="text-2xl font-display font-bold mb-6">Find Bauhaus</h4>
+                            <div class="space-y-6">
+                                <div class="flex items-start gap-4">
+                                    <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center shrink-0">
+                                        <i class="fa-solid fa-location-dot text-brand-neon"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-bold">Location</p>
+                                        <p class="text-gray-400 text-sm">KN 2 Ave<br>Kigali, Rwanda</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-4">
+                                    <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center shrink-0">
+                                        <i class="fa-solid fa-clock text-brand-amber"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-bold">Operating Hours</p>
+                                        <p class="text-gray-400 text-sm">Mon - Thu: <span class="text-white">08:00 AM - 01:00 AM</span><br>Fri - Sun: <span class="text-white">08:00 AM - 02:00 AM</span></p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-4">
+                                    <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center shrink-0">
+                                        <i class="fa-solid fa-phone text-white"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-bold">Reservations & Delivery</p>
+                                        <p class="text-gray-400 text-sm">+250 788 650 014</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="relative h-48 sm:h-56 w-full overflow-hidden rounded-br-2xl rounded-bl-2xl lg:rounded-bl-none group">
+                            <div class="absolute inset-0"> 
+                                <img src="9.jfif" alt="Bauhaus Venue Location Reference" loading="lazy" decoding="async" class="w-full h-full object-cover opacity-60 grayscale group-hover:grayscale-0 transition-all duration-700">
+                                <div class="absolute inset-0 bg-[#161c28]/60 mix-blend-multiply"></div>
+                                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center z-10">
+                                    <div class="w-8 h-8 text-brand-neon text-3xl animate-bounce">
+                                        <i class="fa-solid fa-location-pin drop-shadow-[0_0_10px_rgba(57,255,20,0.8)]"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <a href="https://maps.app.goo.gl" target="_blank" rel="noopener noreferrer" class="absolute inset-0 bg-black/30 hover:bg-black/10 transition-colors flex items-end justify-center pb-4 z-20" aria-label="Open location in Google Maps">
+                                <span class="px-4 py-2 bg-black/80 backdrop-blur rounded-full text-xs font-bold border border-white/20">Open in Maps</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-black py-8 border-t border-white/5 mt-auto">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4">
+            
+            <button data-page="home" class="nav-trigger text-2xl font-display font-bold tracking-widest flex items-center gap-1 text-gray-500 hover:text-white transition-colors" aria-label="Scroll to top">
+                BAU<i class="fa-solid fa-bolt text-brand-amber text-xl"></i>AUS
+            </button>
+
+            <p class="text-gray-600 text-sm text-center md:text-left">
+                © 2026 Bauhaus Kigali Disco Club. All rights reserved.
+            </p>
+
+            <div class="flex gap-4">
+                <a href="#" aria-label="Visit our Instagram" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:text-brand-neon hover:bg-white/10 transition-colors">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+                <a href="#" aria-label="Visit our Facebook" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:text-blue-500 hover:bg-white/10 transition-colors">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </a>
+                <a href="#" aria-label="Visit our TikTok" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:text-black hover:bg-white transition-colors">
+                    <i class="fa-brands fa-tiktok"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- Page Routing Logic ---
+            const navTriggers = document.querySelectorAll('.nav-trigger');
+            const pageViews = document.querySelectorAll('.page-view');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileBtnIcon = document.querySelector('#mobile-menu-btn i');
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+
+            function switchPage(pageId) {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                
+                // Hide all pages
+                pageViews.forEach(el => {
+                    el.classList.remove('active', 'page-enter');
+                });
+                
+                // Show target page
+                const targetPage = document.getElementById(`page-${pageId}`);
+                if(targetPage) {
+                    targetPage.classList.add('active');
+                    void targetPage.offsetWidth; // Trigger reflow to restart CSS animations
+                    targetPage.classList.add('page-enter');
+                }
+
+                // Close mobile menu if it is currently open
+                if(!mobileMenu.classList.contains('hidden')) {
+                    toggleMobileMenu();
+                }
+            }
+
+            // Attach event listeners to all navigation buttons
+            navTriggers.forEach(trigger => {
+                trigger.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const targetPage = trigger.getAttribute('data-page');
+                    switchPage(targetPage);
+                });
+            });
+
+            // --- Mobile Menu Toggle ---
+            function toggleMobileMenu() {
+                const isHidden = mobileMenu.classList.contains('hidden');
+                
+                if(isHidden) {
+                    mobileMenu.classList.remove('hidden');
+                    mobileMenu.classList.add('flex');
+                    mobileBtnIcon.classList.remove('fa-bars');
+                    mobileBtnIcon.classList.add('fa-xmark');
+                    document.body.style.overflow = 'hidden'; // prevent scrolling when menu is open
+                    mobileBtn.setAttribute('aria-expanded', 'true');
+                } else {
+                    mobileMenu.classList.add('hidden');
+                    mobileMenu.classList.remove('flex');
+                    mobileBtnIcon.classList.remove('fa-xmark');
+                    mobileBtnIcon.classList.add('fa-bars');
+                    document.body.style.overflow = 'auto'; // restore scroll
+                    mobileBtn.setAttribute('aria-expanded', 'false');
+                }
+            }
+
+            mobileBtn.addEventListener('click', toggleMobileMenu);
+
+            // --- Sticky Navbar styling on scroll ---
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('shadow-lg', 'bg-brand-dark/95', 'backdrop-blur-xl');
+                    navbar.classList.remove('bg-transparent', 'glass');
+                } else {
+                    navbar.classList.remove('shadow-lg', 'bg-brand-dark/95', 'backdrop-blur-xl');
+                    navbar.classList.add('bg-transparent', 'glass');
+                }
+            });
+
+            // --- Intersection Observer for scroll animations (Home Page) ---
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.2
+            };
+
+            const observer = new IntersectionObserver((entries, obs) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate-fade-up');
+                        obs.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            // Observe elements
+            const vibeImg = document.getElementById('vibe-img');
+            const vibeText = document.getElementById('vibe-text');
+            
+            if(vibeImg) observer.observe(vibeImg);
+            if(vibeText) {
+                vibeText.classList.add('delay-200');
+                observer.observe(vibeText);
+            }
+        });
+    </script>
+</body>
+</html>
